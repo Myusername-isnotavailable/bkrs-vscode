@@ -23,6 +23,11 @@
 
 ## Установка
 
+### Из VS Code Marketplace
+
+В палитре команд (`Ctrl+Shift+P`) → `Ext Install` → ввести `bkrs-dictionary.bkrs-dictionary`,
+либо по ссылке: https://marketplace.visualstudio.com/items?itemName=bkrs-dictionary.bkrs-dictionary
+
 ### Из .vsix
 
 ```powershell

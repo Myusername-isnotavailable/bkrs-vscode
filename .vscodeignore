@@ -2,6 +2,7 @@
 .gitignore
 src/**
 test/**
+docs/**
 tsconfig.json
 **/*.map
 dist/test/**
