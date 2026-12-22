@@ -8,14 +8,13 @@ import * as vscode from 'vscode';
 export class BkrsStatusBar implements vscode.Disposable {
   private readonly item: vscode.StatusBarItem;
 
-  constructor(onToggle: () => void) {
+  constructor() {
     this.item = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 100);
     this.item.command = 'bkrs.toggleAutoShow';
     this.item.tooltip = '大БКРС: автопоказ словарной подсказки (клик — вкл/выкл)';
     this.item.text = '';
     this.item.show();
     this.refresh(false);
-    void onToggle;
   }
 
   /** disabled — показывает "выкл"; иначе "вкл". */

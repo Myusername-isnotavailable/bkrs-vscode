@@ -23,7 +23,7 @@ export function activate(context: vscode.ExtensionContext): void {
   const client = new BkrsClient(currentMirror());
   const controller = new BkrsHoverController({ client, cache });
 
-  const statusBar = new BkrsStatusBar(() => undefined);
+  const statusBar = new BkrsStatusBar();
   statusBar.refresh(controller.isTempDisabled());
 
   context.subscriptions.push(
