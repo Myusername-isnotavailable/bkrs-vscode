@@ -1,0 +1,112 @@
+{
+  "name": "bkrs-dictionary",
+  "displayName": "大БКРС Dictionary",
+  "description": "Китайско-русский словарь 大БКРС: перевод при выделении китайского текста в редакторе. Данные: bkrs.info / dabkrs.com",
+  "version": "0.1.0",
+  "publisher": "bkrs-dictionary",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Myusername-isnotavailable/bkrs-vscode.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Education"
+  ],
+  "keywords": [
+    "bkrs",
+    "大БКРС",
+    "dabkrs",
+    "китайско-русский словарь",
+    "chinese russian dictionary",
+    "pinyin",
+    "汉俄词典"
+  ],
+  "icon": "images/icon128.png",
+  "activationEvents": [],
+  "main": "./dist/src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "bkrs.showTranslation",
+        "title": "大БКРС: показать перевод выделенного текста"
+      },
+      {
+        "command": "bkrs.toggleAutoShow",
+        "title": "大БКРС: включить/выключить автопоказ подсказок"
+      }
+    ],
+    "configuration": {
+      "title": "大БКРС Dictionary",
+      "properties": {
+        "bkrs.autoShow": {
+          "type": "boolean",
+          "default": true,
+          "description": "Автоматически показывать подсказку при выделении китайского текста"
+        },
+        "bkrs.delayMs": {
+          "type": "number",
+          "default": 350,
+          "minimum": 0,
+          "maximum": 5000,
+          "description": "Задержка перед показом подсказки после выделения, мс"
+        },
+        "bkrs.mirror": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "dabkrs.com",
+            "bkrs.info"
+          ],
+          "default": "auto",
+          "description": "Зеркало словаря БКРС. Auto — автоматическое переключение при недоступности"
+        },
+        "bkrs.maxQueryLength": {
+          "type": "number",
+          "default": 30,
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Максимальная длина поискового запроса, символов"
+        },
+        "bkrs.wordByWord": {
+          "type": "boolean",
+          "default": true,
+          "description": "Пословный поиск при отсутствии статьи для всего выражения"
+        },
+        "bkrs.showPinyin": {
+          "type": "boolean",
+          "default": true,
+          "description": "Отображать пиньинь"
+        },
+        "bkrs.showExamples": {
+          "type": "boolean",
+          "default": true,
+          "description": "Отображать примеры употребления"
+        },
+        "bkrs.cache": {
+          "type": "boolean",
+          "default": true,
+          "description": "Кэшировать результаты в памяти"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "tsc -p ./ && mocha \"dist/test/*.test.js\"",
+    "package": "vsce package",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.17.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.0",
+    "mocha": "^11.0.0",
+    "typescript": "^5.7.0"
+  }
+}
