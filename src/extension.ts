@@ -9,6 +9,7 @@
 import * as vscode from 'vscode';
 import { ResultCache } from './cache';
 import { BkrsClient, MirrorSetting } from './client';
+import { HOVER_SELECTOR } from './constants';
 import { BkrsHoverController } from './hover';
 import { renderResult } from './render';
 import { BkrsStatusBar } from './statusbar';
@@ -30,13 +31,11 @@ export function activate(context: vscode.ExtensionContext): void {
     controller,
     statusBar,
 
-    // HoverProvider: автопоказ по выделению + нативные Ctrl+K Ctrl+I и наведение
-    vscode.languages.registerHoverProvider(
-      [{ scheme: 'file' }, { scheme: 'untitled' }],
-      {
-        provideHover: (doc, pos) => controller.provideHover(doc, pos),
-      }
-    ),
+    // HoverProvider: автопоказ по выделению + нативные Ctrl+K Ctrl+I и наведение.
+    // HOVER_SELECTOR включает схему git (красная сторона diff-редактора) — см. src/constants.ts
+    vscode.languages.registerHoverProvider(HOVER_SELECTOR, {
+      provideHover: (doc, pos) => controller.provideHover(doc, pos),
+    }),
 
     // Ручной показ перевода выделенного текста
     vscode.commands.registerCommand('bkrs.showTranslation', async () => {

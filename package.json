@@ -2,7 +2,7 @@
   "name": "bkrs-dictionary",
   "displayName": "大БКРС Dictionary",
   "description": "Китайско-русский словарь 大БКРС: перевод при выделении китайского текста в редакторе. Данные: bkrs.info / dabkrs.com",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "bkrs-dictionary",
   "license": "MIT",
   "repository": {

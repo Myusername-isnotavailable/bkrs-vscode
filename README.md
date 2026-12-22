@@ -31,7 +31,7 @@
 ### Из .vsix
 
 ```powershell
-code --install-extension bkrs-dictionary-0.1.0.vsix
+code --install-extension bkrs-dictionary-0.1.1.vsix
 ```
 
 ### Из исходников
@@ -42,7 +42,7 @@ code --install-extension bkrs-dictionary-0.1.0.vsix
 npm install
 npm run compile
 npm run package     # создаёт .vsix
-code --install-extension bkrs-dictionary-0.1.0.vsix
+code --install-extension bkrs-dictionary-0.1.1.vsix
 ```
 
 ### Разработка
